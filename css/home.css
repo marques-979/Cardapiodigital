@@ -1,0 +1,434 @@
+/* ==========================
+   RESET
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a,
+a:visited,
+a:hover,
+a:active {
+  color: #222;
+  text-decoration: none;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: rgba(188, 143, 143, 0.645);
+  color: #222;
+  line-height: 1.6;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* espaço entre logo e texto */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+    color: #000;
+}
+
+.logo img {
+    width: 74px;   /* ajuste se quiser maior ou menor */
+    height: auto;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+header {
+  background: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #fff;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu .insta i {
+  color: #e1306c;
+}
+.menu a {
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: #fff;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  background: #fff;
+  color: black;
+}
+
+/* ==========================
+   BANNER
+========================== */
+.banner {
+  background-image: url('../img/banner natal.avif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 60px 20px 40px;
+  text-align: center;
+  position: relative;
+  color: #fff;
+  min-height: 350px; 
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.info-left,
+.info-right {
+  flex: 1;
+  text-align: center;
+}
+
+.banner h1 {
+  font-size: 2.9rem;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================
+   CATEGORIAS
+========================== */
+html {
+    scroll-behavior: smooth;
+}
+
+.categorias-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+}
+
+.categorias {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.categoria {
+  min-width: 130px;
+  padding: 10px;
+  background-image: url(../img/fundo-natalino.jpg);
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  border: 2px solid black;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+  color: #222;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.categoria:hover {
+  transform: scale(1.08);
+}
+
+/* ==========================
+   TABS (ABAS)
+========================== */
+
+.categoria {
+  border: none;
+}
+
+.categoria.active {
+  outline: 3px solid #ff6b6b;
+  transform: scale(1.1);
+}
+
+/* Conteúdo das abas */
+.tab-content {
+  display: none;
+  animation: fadeSlide 0.4s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================
+   PRODUTOS EM DESTAQUE
+========================== */
+.produtos-destaque {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+
+/* ==========================
+   ÁREAS DE PRODUTOS
+========================== */
+.produtos {
+  max-width: 1100px;
+  margin: 40px auto;
+
+  padding: 0 20px;
+}
+
+#bolos,
+#sobremesas {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 40px 20px;
+  position: relative;
+}
+
+#bolos::before,
+#sobremesas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#bolos > *,
+#sobremesas > * {
+  position: relative;
+  z-index: 1;
+}
+
+.produtos h1 {
+  text-align: center;
+  margin: 40px 0 30px;
+  font-size: 2rem;
+}
+
+/* ==========================
+   GRID DE PRODUTOS
+========================== */
+.produtos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ==========================
+   CARD DO PRODUTO
+========================== */
+.produto {
+  background-image: url('../img/6203008.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.produto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25); 
+  backdrop-filter: blur(1.5px); 
+  z-index: 0;
+}
+
+.produto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.produto > * {
+  position: relative;
+  z-index: 1;
+}
+
+.produto h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.produto p {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.produto img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.preco {
+  font-weight: bold;
+  margin: 10px 0;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================
+   BOTÃO WHATSAPP
+========================== */
+.btn-whatsapp {
+  width: 100%;
+  background: #25d366;
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: auto; 
+  transition: 0.2s;
+}
+
+.btn-whatsapp:hover {
+  background: #1faa56;
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp i {
+  font-size: 1.2rem;
+}
+
+footer {
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  background: #222;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+@media (max-width: 769px) {
+  .menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .banner {
+    padding: 80px 20px 60px;
+    min-height: 300px;
+    background-position: top center; 
+  }
+
+  .banner h1 {
+    font-size: 2rem;
+  }
+
+  .banner h3 {
+    font-size: 1.2rem;
+  }
+
+  .info-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .produtos-lista {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+
+.produto {
+  min-height: 420px;
+  padding: 20px;
+}
+
+.produto img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.produto h3 {
+  font-size: 1.3rem;
+}
+
+.produto p {
+  font-size: 1rem;
+}
+
+.preco {
+  font-size: 1.1rem;
+}
+
+.produtos {
+  padding: 0 14px;
+}
+}

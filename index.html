@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo_2-removebg-preview.png">
+    <title>Amor Feito de Açucar - Entrada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e8dcc8;
+        }
+
+        .splash-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .splash-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        .splash-container.exit {
+            animation: fadeOut 0.8s ease-out forwards;
+        }
+
+        .skip-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #8b6f47;
+            z-index: 100;
+            transition: background-color 0.3s;
+        }
+
+        .skip-button:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+        @media (max-width: 768px) {
+            .skip-button {
+                padding: 8px 16px;
+                font-size: 12px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="skip-button" onclick="goToHome()">Pular</button>
+    <div class="splash-container" id="splashContainer">
+        <img src="img/Gemini_Generated_Image_ejbc1kejbc1kejbc.png" alt="Cardápio de Natal 2025" class="splash-image" onclick="goToHome()">
+    </div>
+
+    <script>
+        function goToHome() {
+            const splashContainer = document.getElementById('splashContainer');
+            splashContainer.classList.add('exit');
+            
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 800);
+        }
+
+        // Redireciona automaticamente após 5 segundos
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                goToHome();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
